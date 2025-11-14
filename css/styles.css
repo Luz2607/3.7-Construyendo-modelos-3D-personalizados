@@ -1,0 +1,108 @@
+:root{
+  --glass: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.18);
+}
+html,body{ height:100%; }
+body.viewer { margin:0; background:#0b1020; overflow:hidden; }
+.back-btn{
+  position:fixed; z-index:10; left:12px; top:12px;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);
+}
+.loading{
+  position:fixed; inset:0; z-index:9; background:rgba(0,0,0,.4);
+  color:#fff; font-weight:500; letter-spacing:.3px;
+}
+canvas{ display:block; width:100vw !important; height:100vh !important; }
+/* Fondo general */
+.page-vr {
+  background: radial-gradient(circle at top, #273850 0, #050814 55%, #02030a 100%);
+  color: #fff;
+}
+
+/* Punto de color en el logo */
+.vr-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4f8cff, #9b5cff);
+}
+
+/* Tarjetas suaves */
+.card-soft {
+  background: rgba(218, 199, 199, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+/* Tarjeta “glass” principal */
+.card-glass {
+  background: rgba(6, 10, 25, 0.8);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+}
+
+/* Números de pasos */
+.step-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0b1020;
+  background: linear-gradient(135deg, #4f8cff, #9b5cff);
+}
+/* Que el body no tenga scroll y el canvas llene la pantalla */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at top, #1a2340 0, #050814 55%, #020309 100%);
+  color: #fff;
+}
+
+/* El canvas de Three.js debe ocupar toda la ventana */
+canvas {
+  display: block;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+/* Botón Volver (← Inicio) flotando arriba a la izquierda */
+.btn-nav {
+  position: absolute;
+  z-index: 10;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(3, 7, 18, 0.75);
+  color: #f9fafb;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-nav:hover {
+  background: rgba(15, 23, 42, 0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+
+/* Asegurar que el botón VR quede encima cuando aparezca */
+.webxr-button, 
+button[style*="webxr"], 
+button[style*="WebXR"] {
+  z-index: 9 !important;
+}
+
+/* (Opcional) ocultar el cursor dentro del visor para más inmersión */
+/* body { cursor: none; } */
